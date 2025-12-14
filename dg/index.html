@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library | Group 6</title>
+    
+    <!-- Local Poppins Font -->
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.woff2') format('woff2'),
+                 url('fonts/Poppins-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.woff2') format('woff2'),
+                 url('fonts/Poppins-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Light.woff2') format('woff2'),
+                 url('fonts/Poppins-Light.woff') format('woff');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.woff2') format('woff2'),
+                 url('fonts/Poppins-SemiBold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+        }
+    </style>
+    
+    <!-- Font Awesome LOCAL Link -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-burgundy: #800020;
+            --primary-hover: #a30029;
+            --bg-black: #0a0a0a;
+            --bg-dark-gray: #141414;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --nav-glass: rgba(0, 0, 0, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            
+            /* --- BACKGROUND WITH REDDISH SPOTLIGHT --- */
+            background-color: var(--bg-black);
+            background-image: radial-gradient(
+                circle at 50% 20%, 
+                rgba(128, 0, 32, 0.25) 0%, 
+                rgba(10, 10, 10, 0) 60%
+            );
+            background-attachment: fixed;
+            
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- 1. HEADER --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%;
+            background: var(--nav-glass);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* LOGO */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            z-index: 1002;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-burgundy);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: white;
+            box-shadow: 0 0 10px rgba(128, 0, 32, 0.8);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span { color: var(--primary-burgundy); }
+
+        /* DESKTOP NAV */
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-gray); }
+        nav a:hover { color: var(--text-white); text-shadow: 0 0 8px rgba(255,255,255,0.5); }
+
+        /* HAMBURGER MENU (Hidden on Desktop) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--text-white);
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* --- 2. HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 110vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(30,0,10,0.4), #0a0a0a 90%),
+                        url('images/hero-bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            z-index: 2;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            background: -webkit-linear-gradient(white, #b3b3b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.8));
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* --- 3D CAROUSEL ANIMATION --- */
+        .carousel-stage {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .carousel-box {
+            position: absolute;
+            width: 260px;
+            height: 320px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            animation: loopCarousel 12s infinite linear;
+            opacity: 0;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .carousel-box i { font-size: 3rem; margin-bottom: 15px; color: var(--primary-burgundy); }
+        .carousel-box h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .carousel-box span { font-size: 0.9rem; color: #ccc; }
+
+        .box-1 { animation-delay: -4s; }
+        .box-2 { animation-delay: -8s; }
+        .box-3 { animation-delay: 0s; }
+
+        @keyframes loopCarousel {
+            0% { transform: translateX(120%) scale(0.7) rotateY(-25deg); opacity: 0; z-index: 1; }
+            5% { opacity: 1; }
+            30% { transform: translateX(80%) scale(0.8) rotateY(-25deg); opacity: 0.6; z-index: 2; }
+            35% { z-index: 10; }
+            50% { transform: translateX(0) scale(1.1) rotateY(0deg); opacity: 1; border-color: var(--primary-burgundy); box-shadow: 0 0 30px rgba(128,0,32,0.4);}
+            65% { z-index: 2; }
+            70% { transform: translateX(-80%) scale(0.8) rotateY(25deg); opacity: 0.6; border-color: rgba(255,255,255,0.2);}
+            95% { opacity: 1; }
+            100% { transform: translateX(-120%) scale(0.7) rotateY(25deg); opacity: 0; z-index: 1;}
+        }
+
+        /* --- BUTTON UNDER ANIMATION --- */
+        .btn-hero {
+            padding: 15px 50px;
+            background-color: var(--primary-burgundy);
+            color: var(--text-white);
+            font-weight: 600;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(128,0,32,0.4);
+            z-index: 20; position: relative; transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .btn-hero:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(128,0,32,0.8);
+        }
+
+        /* --- 3. STATS SECTION --- */
+        .stats-section {
+            background: linear-gradient(to right, #000, #1a050a, #000);
+            padding: 60px 10%; display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #222;
+        }
+
+        .stat-box { text-align: center; padding: 20px; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: var(--primary-burgundy); display: block; }
+        .stat-label { font-size: 1rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- 4. ABOUT & GENRES --- */
+        .section { padding: 100px 10%; text-align: center; }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--text-white);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--primary-burgundy);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        #about p { color: var(--text-gray); max-width: 800px; margin: 20px auto; font-size: 1.1rem; }
+        #genres { background-color: var(--bg-dark-gray); }
+
+        .genres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: #1f1f1f; padding: 40px 30px; border-radius: 12px;
+            text-align: left; transition: 0.4s ease;
+            position: relative; overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: #252525;
+            border-color: var(--primary-burgundy);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--primary-burgundy); transform: scaleX(0); transition: 0.4s;
+            transform-origin: left;
+        }
+        .card:hover::before { transform: scaleX(1); }
+
+        .card h3 { font-size: 1.6rem; margin-bottom: 10px; color: white; }
+        .card p { font-size: 0.95rem; color: #aaa; margin-bottom: 25px; }
+        
+        .card-link {
+            color: var(--primary-burgundy); font-weight: 700; font-size: 0.9rem; text-transform: uppercase;
+        }
+
+        /* --- 5. QUOTE SECTION --- */
+        .quote-section {
+            padding: 120px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/one.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+        .quote-text { font-size: 2rem; font-style: italic; font-weight: 300; max-width: 900px; margin: 0 auto 20px; line-height: 1.4; }
+        .quote-author { color: var(--primary-burgundy); font-weight: bold; font-size: 1.2rem; }
+
+        /* --- 6. HOW IT WORKS --- */
+        .steps-container { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; margin-top: 60px; }
+        .step { flex: 1; min-width: 250px; max-width: 300px; text-align: center; }
+        
+        .step-icon {
+            width: 70px; height: 70px; margin: 0 auto 25px;
+            background: rgba(128, 0, 32, 0.1); border: 2px solid var(--primary-burgundy);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--primary-burgundy);
+            transition: 0.3s;
+        }
+        
+        .step:hover .step-icon {
+            background: var(--primary-burgundy); color: white;
+            box-shadow: 0 0 20px rgba(128, 0, 32, 0.6);
+        }
+
+        /* --- 7. FOOTER --- */
+        footer { background: #000; padding: 50px 20px; text-align: center; border-top: 1px solid #333; }
+        .footer-credit { color: var(--primary-burgundy); font-weight: 600; font-size: 0.9rem; margin-top: 10px; letter-spacing: 1.5px; }
+
+        /* --- SCROLL REVEAL ANIMATION CLASSES --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           RESPONSIVE MODE (Mobile Phones)
+           ========================================= */
+        @media (max-width: 768px) {
+            
+            /* Header & Hamburger */
+            header { padding: 0 20px; }
+            .menu-toggle { display: block; }
+
+            /* Mobile Navigation */
+            nav ul {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                height: 0; /* Hidden initially */
+                background: var(--bg-black);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                overflow: hidden;
+                transition: height 0.4s ease;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            nav ul.active {
+                height: 280px; /* Expand menu */
+            }
+
+            nav li { width: 100%; text-align: center; }
+
+            nav a {
+                display: block;
+                padding: 15px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            /* Hero Adjustments */
+            .hero h1 { font-size: 2.5rem; }
+            .carousel-stage { height: 300px; }
+            .carousel-box { width: 200px; height: 260px; }
+
+            /* General Adjustments */
+            .section { padding: 60px 5%; }
+            .features-grid, .genres-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1️⃣ Header Section -->
+    <header>
+        <!-- Hamburger Menu Icon (Left Corner) -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <a href="index.html" class="logo-link">
+            <div class="logo-img"><i class="fas fa-book-open"></i></div> 
+            <div class="logo-text">Digital <span>Library</span></div>
+        </a>
+        
+        <nav>
+            <ul id="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="genres.html">Genres</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2️⃣ Hero Section with Infinite Box Loop -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to the Digital Library</h1>
+            <p>Unlock a universe of knowledge. Explore genres, read instantly, and fuel your curiosity with our endless collection.</p>
+        </div>
+
+        <div class="carousel-stage">
+            <div class="carousel-box box-1">
+                <i class="fas fa-rocket"></i>
+                <h3>Sci-Fi</h3>
+                <span>Explore the future</span>
+            </div>
+            <div class="carousel-box box-2">
+                <i class="fas fa-flask"></i>
+                <h3>Science</h3>
+                <span>Discover the facts</span>
+            </div>
+            <div class="carousel-box box-3">
+                <i class="fas fa-dragon"></i>
+                <h3>Fantasy</h3>
+                <span>Magic awaits</span>
+            </div>
+        </div>
+
+        <a href="genres.html" class="btn-hero">Explore Genres</a>
+    </section>
+
+    <!-- 3️⃣ Stats Section (Added hidden class for scroll reveal) -->
+    <section class="stats-section hidden">
+        <div class="stat-box">
+            <span class="stat-number">10k+</span>
+            <span class="stat-label">Books Available</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Genres</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Online Access</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Free to Read</span>
+        </div>
+    </section>
+
+    <!-- 4️⃣ About Section (Added hidden class) -->
+    <section id="about" class="section hidden">
+        <h2 class="section-title">About Our Digital Library</h2>
+        <p>
+            We are redefining how students and enthusiasts access knowledge. A digital library is more than just PDFs; it is an organized, curated, and accessible gateway to information. 
+            This platform, crafted by Group 6, serves as a modern demonstration of how technology bridges the gap between curiosity and learning.
+        </p>
+    </section>
+
+    <!-- 5️⃣ Featured Genres Section (Cards have hidden class) -->
+    <section id="genres" class="section">
+        <h2 class="section-title hidden">Popular Genres</h2>
+        <div class="genres-grid">
+            <div class="card hidden">
+                <h3>Technology</h3>
+                <p>Coding, AI, and the innovations shaping our world.</p>
+                <a href="genres.html" class="card-link">Explore Genre →</a>
+            </div>
+            <div class="card hidden">
+                <h3>Science</h3>
+                <p>Physics, Biology, and the wonders of the universe.</p>
+                <a href="genres.html" class="card-link">Explore Genre →</a>
+            </div>
+            <div class="card hidden">
+                <h3>Fiction</h3>
+                <p>Bestselling novels, thrillers, and emotional journeys.</p>
+                <a href="genres.html" class="card-link">Explore Genre →</a>
+            </div>
+            <div class="card hidden">
+                <h3>History</h3>
+                <p>Ancient civilizations, wars, and the lessons of the past.</p>
+                <a href="genres.html" class="card-link">Explore Genre →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ Inspiration Parallax Section -->
+    <section class="quote-section hidden">
+        <p class="quote-text">"The only thing that you absolutely have to know, is the location of the library."</p>
+        <p class="quote-author">— Albert Einstein</p>
+    </section>
+
+    <!-- 7️⃣ How It Works Section -->
+    <section id="how-it-works" class="section">
+        <h2 class="section-title hidden">How It Works</h2>
+        <div class="steps-container">
+            <div class="step hidden">
+                <div class="step-icon"><i class="fas fa-mouse-pointer"></i></div>
+                <h4>1. Choose a Genre</h4>
+                <p>Select a category that sparks your interest.</p>
+            </div>
+            <div class="step hidden">
+                <div class="step-icon"><i class="fas fa-search"></i></div>
+                <h4>2. Browse Books</h4>
+                <p>Look through our curated lists instantly.</p>
+            </div>
+            <div class="step hidden">
+                <div class="step-icon"><i class="fas fa-book-reader"></i></div>
+                <h4>3. Read & Learn</h4>
+                <p>Access summaries and details anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8️⃣ Footer Section -->
+    <footer>
+        <p>&copy; 2025 Digital Library Project. All Rights Reserved.</p>
+        <p class="footer-credit">Website is crafted by Group 6</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        // Target all elements with the 'hidden' class
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // 2. Mobile Menu Toggle Logic
+        function toggleMenu() {
+            const navList = document.getElementById('nav-list');
+            navList.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

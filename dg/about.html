@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Digital Library</title>
+
+    <!-- LOCAL Font Awesome -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+
+    <style>
+        /* --- 0. FONTS & VARIABLES --- */
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.woff2') format('woff2'),
+                 url('fonts/Poppins-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.woff2') format('woff2'),
+                 url('fonts/Poppins-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Light.woff2') format('woff2'),
+                 url('fonts/Poppins-Light.woff') format('woff');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.woff2') format('woff2'),
+                 url('fonts/Poppins-SemiBold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        :root {
+            --primary-burgundy: #800020;
+            --primary-hover: #a30029;
+            --bg-black: #0a0a0a;
+            --bg-dark-gray: #141414;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --nav-glass: rgba(0, 0, 0, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            background-image: radial-gradient(
+                circle at 50% 20%, 
+                rgba(128, 0, 32, 0.25) 0%, 
+                rgba(10, 10, 10, 0) 60%
+            );
+            background-attachment: fixed;
+            color: var(--text-white);
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- 1. HEADER --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%;
+            background: var(--nav-glass);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* LOGO */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            z-index: 1002; 
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-burgundy);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: white;
+            box-shadow: 0 0 10px rgba(128, 0, 32, 0.8);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span { color: var(--primary-burgundy); }
+
+        /* NAVIGATION (Desktop) */
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-gray); }
+        nav a:hover { color: var(--text-white); text-shadow: 0 0 8px rgba(255,255,255,0.5); }
+
+        /* HAMBURGER MENU (Hidden on Desktop) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--text-white);
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* --- HERO SECTION --- */
+        .about-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(10, 10, 10, 0.9)),
+                        url("images/two.png"); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .about-hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .about-hero p { color: var(--text-gray); max-width: 700px; }
+
+        /* --- CONTENT --- */
+        .content-section { padding: 80px 10%; }
+
+        .section-title {
+            color: var(--text-white);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-burgundy);
+            padding-left: 15px;
+            font-size: 2rem;
+        }
+
+        .text-block { margin-bottom: 50px; color: var(--text-gray); text-align: justify; }
+
+        /* --- FEATURES --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-burgundy);
+            background: rgba(128, 0, 32, 0.1);
+        }
+
+        .feature-box i { font-size: 2.5rem; color: var(--primary-burgundy); margin-bottom: 20px; }
+
+        /* --- TEAM --- */
+        .team-section {
+            background: rgba(20, 20, 20, 0.6);
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: #1a1a1a;
+            padding: 30px;
+            width: 250px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-burgundy);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .member-icon {
+            width: 100px; height: 100px; border-radius: 50%;
+            margin: 0 auto 20px; border: 3px solid var(--primary-burgundy);
+            background: #252525; display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: var(--text-gray);
+        }
+
+        .member-role {
+            color: var(--primary-burgundy);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- FOOTER --- */
+        footer { 
+            background: #000; 
+            padding: 50px 20px; 
+            text-align: center; 
+            border-top: 1px solid #333; 
+            margin-top: auto; 
+        }
+        
+        .footer-credit { 
+            color: var(--primary-burgundy); 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            margin-top: 10px; 
+            letter-spacing: 1.5px; 
+        }
+
+        /* --- SCROLL REVEAL ANIMATION CLASSES --- */
+        .hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* =========================================
+           RESPONSIVE (MOBILE) STYLES
+           ========================================= */
+        @media (max-width: 768px) {
+            
+            header { padding: 0 20px; }
+            
+            .menu-toggle { display: block; } /* Show Hamburger */
+
+            nav ul {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                height: 0; /* Hidden initially */
+                background: var(--bg-black);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                overflow: hidden;
+                transition: height 0.4s ease;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            nav ul.active {
+                height: 280px; /* Expand menu */
+            }
+
+            nav li { width: 100%; text-align: center; }
+
+            nav a {
+                display: block;
+                padding: 15px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .about-hero {
+                height: auto;
+                min-height: 70vh;
+                padding-top: 120px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .about-hero h1 { font-size: 2.2rem; }
+
+            .content-section, .team-section { padding: 60px 5%; }
+            .section-title { font-size: 1.8rem; }
+
+            .features-grid { grid-template-columns: 1fr; }
+            .team-card { width: 100%; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1️⃣ Header Section -->
+    <header>
+        <!-- Moved Menu Toggle (Hamburger) before Logo for Mobile Layout -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <a href="index.html" class="logo-link">
+            <div class="logo-img"><i class="fas fa-book-open"></i></div> 
+            <div class="logo-text">Digital <span>Library</span></div>
+        </a>
+        
+        <nav>
+            <ul id="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="genres.html">Genres</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html" style="color: white;">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Scroll Reveal: Added 'hidden' class to sections -->
+    <section class="about-hero hidden">
+        <h1>Our Story & Mission</h1>
+        <p>Bridging the gap between curiosity and knowledge through technology.</p>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title hidden">Who We Are</h2>
+        <div class="text-block hidden">
+            <p>
+                Welcome to the Digital Library, a project crafted by <strong>Group 6</strong>.
+                It demonstrates modern web development using offline-friendly resources.
+            </p>
+        </div>
+
+        <h2 class="section-title hidden">Our Mission</h2>
+        <div class="text-block hidden">
+            <p>
+                Our mission is to provide accessible, organized, and modern digital reading
+                experiences without relying on internet-based assets.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box hidden">
+                <i class="fas fa-globe"></i>
+                <h3>Accessible Anywhere</h3>
+                <p>Fully functional with local resources.</p>
+            </div>
+            <div class="feature-box hidden">
+                <i class="fas fa-layer-group"></i>
+                <h3>Curated Collections</h3>
+                <p>Organized and easy to navigate.</p>
+            </div>
+            <div class="feature-box hidden">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Modern Design</h3>
+                <p>Clean UI with dark mode aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <h2 class="section-title hidden" style="text-align:center; border:none;">Meet Group 6</h2>
+
+        <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card hidden">
+                <div class="member-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="member-role">Project Lead</span>
+                <h3>Member Name</h3>
+            </div>
+            
+            <!-- Member 2 -->
+            <div class="team-card hidden">
+                <div class="member-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <span class="member-role">Frontend Dev</span>
+                <h3>Member Name</h3>
+            </div>
+            
+            <!-- Member 3 -->
+            <div class="team-card hidden">
+                <div class="member-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <span class="member-role">UI/UX Designer</span>
+                <h3>Member Name</h3>
+            </div>
+            
+            <!-- Member 4 -->
+            <div class="team-card hidden">
+                <div class="member-icon">
+                    <i class="fas fa-pen-nib"></i>
+                </div>
+                <span class="member-role">Content Manager</span>
+                <h3>Member Name</h3>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Digital Library Project. All Rights Reserved.</p>
+        <p class="footer-credit">Website is crafted by Group 6</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // 2. Mobile Menu Toggle Logic
+        function toggleMenu() {
+            const navList = document.getElementById('nav-list');
+            navList.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

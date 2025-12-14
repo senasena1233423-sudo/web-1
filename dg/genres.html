@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genres | Digital Library</title>
+    
+    <!-- Local Poppins Fonts -->
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.woff2') format('woff2'),
+                 url('fonts/Poppins-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.woff2') format('woff2'),
+                 url('fonts/Poppins-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Light.woff2') format('woff2'),
+                 url('fonts/Poppins-Light.woff') format('woff');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.woff2') format('woff2'),
+                 url('fonts/Poppins-SemiBold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+        }
+    </style>
+
+    <!-- Local Font Awesome -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-burgundy: #800020;
+            --primary-hover: #a30029;
+            --bg-black: #0a0a0a;
+            --bg-dark-gray: #141414;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --nav-glass: rgba(0, 0, 0, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            
+            /* --- UPDATED BACKGROUND WITH REDDISH SPOTLIGHT --- */
+            background-color: var(--bg-black);
+            background-image: radial-gradient(
+                circle at 50% 20%, 
+                rgba(128, 0, 32, 0.25) 0%, 
+                rgba(10, 10, 10, 0) 60%
+            );
+            background-attachment: fixed; /* Keeps the spotlight in place */
+            
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; background: var(--nav-glass); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo-link { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            text-decoration: none;
+            z-index: 1002; 
+        }
+
+        .logo-img {
+            width: 40px; height: 40px; background: var(--primary-burgundy);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: white; box-shadow: 0 0 10px rgba(128, 0, 32, 0.8);
+        }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text-white); text-transform: uppercase; letter-spacing: 2px; }
+        .logo-text span { color: var(--primary-burgundy); }
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-gray); }
+        nav a:hover { color: var(--text-white); }
+
+        /* HAMBURGER MENU (Hidden on Desktop) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--text-white);
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header { 
+            padding-top: 150px; 
+            padding-bottom: 50px; 
+            text-align: center; 
+            /* Updated to allow spotlight to shine through */
+            background: linear-gradient(to bottom, rgba(26, 5, 10, 0.8), transparent); 
+        }
+        .page-header h1 { font-size: 3rem; margin-bottom: 10px; color: var(--text-white); }
+        .page-header p { color: var(--text-gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* --- GENRES GRID --- */
+        .genres-section { padding: 20px 5% 80px; display: flex; justify-content: center; }
+        
+        .genres-container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            align-items: flex-start; 
+            gap: 30px; 
+            max-width: 1200px; 
+        }
+
+        .genre-card {
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(10px); /* Glass Filter Added */
+            border: 1px solid var(--glass-border);
+            border-radius: 15px; 
+            padding: 40px 30px; 
+            text-align: center; 
+            transition: all 0.3s ease;
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            width: 350px; 
+            flex-grow: 1; 
+            max-width: 380px;
+            height: auto; 
+            min-height: 320px;
+            position: relative;
+        }
+
+        .genre-card:hover { 
+            background: rgba(128, 0, 32, 0.08); 
+            border-color: var(--primary-burgundy); 
+            transform: translateY(-5px); 
+        }
+
+        .genre-icon { font-size: 3.5rem; color: var(--primary-burgundy); margin-bottom: 20px; transition: 0.4s; }
+        .genre-card:hover .genre-icon { transform: scale(1.1); color: #ff1a4d; }
+        
+        .genre-card h2 { font-size: 1.8rem; margin-bottom: 10px; color: var(--text-white); }
+        .genre-card > p { font-size: 0.95rem; color: var(--text-gray); margin-bottom: 20px; }
+        
+        .genre-toggle-btn {
+            padding: 10px 25px; 
+            border: 1px solid var(--primary-burgundy); 
+            color: var(--text-white);
+            border-radius: 20px; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            transition: 0.3s;
+            margin-bottom: 10px;
+            background: transparent;
+        }
+        
+        .genre-card:hover .genre-toggle-btn { background-color: var(--primary-burgundy); }
+        .genre-card.active .genre-toggle-btn { background-color: var(--primary-burgundy); content: "Close"; }
+
+
+        /* --- EXPANDED BOOK LIST STYLES --- */
+        .book-list {
+            display: none; 
+            width: 100%;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: left;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .genre-card.active .book-list { display: block; }
+        .genre-card.active { border-color: var(--primary-burgundy); background: rgba(20, 20, 20, 0.95); z-index: 10; }
+
+        .book-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .book-item:hover {
+            background: #252525;
+            border-color: #555;
+        }
+
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .book-item h4 { color: white; font-size: 1.1rem; font-weight: 600; }
+        .book-item .author { color: var(--primary-burgundy); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; }
+        
+        .book-desc {
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .read-btn {
+            display: inline-block;
+            background: var(--primary-burgundy);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: 0.2s;
+            text-decoration: none; 
+        }
+        
+        .read-btn:hover { background: var(--primary-hover); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- SCROLL REVEAL ANIMATION CLASSES --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FOOTER --- */
+        footer { 
+            background: #000; 
+            padding: 50px 20px; 
+            text-align: center; 
+            border-top: 1px solid #333; 
+            margin-top: auto;
+        }
+        .footer-credit { 
+            color: var(--primary-burgundy); 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            margin-top: 10px; 
+            letter-spacing: 1.5px; 
+        }
+
+        /* =========================================
+           RESPONSIVE MODE (Mobile Phones)
+           ========================================= */
+        @media (max-width: 768px) {
+            
+            /* Header & Hamburger */
+            header { padding: 0 20px; }
+            .menu-toggle { display: block; }
+
+            /* Mobile Navigation */
+            nav ul {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                height: 0; /* Hidden initially */
+                background: var(--bg-black);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                overflow: hidden;
+                transition: height 0.4s ease;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            nav ul.active {
+                height: 280px; /* Expand menu */
+            }
+
+            nav li { width: 100%; text-align: center; }
+
+            nav a {
+                display: block;
+                padding: 15px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            /* Content Adjustments */
+            .page-header { padding-top: 120px; padding-left: 20px; padding-right: 20px; }
+            .page-header h1 { font-size: 2.2rem; }
+
+            /* Grid Adjustments */
+            .genres-container { 
+                gap: 20px; 
+            }
+            
+            .genre-card { 
+                width: 100%; 
+                max-width: 340px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Hamburger Menu Icon (Visible on Mobile) -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <a href="index.html" class="logo-link">
+            <div class="logo-img"><i class="fas fa-book-open"></i></div> 
+            <div class="logo-text">Digital <span>Library</span></div>
+        </a>
+        
+        <nav>
+            <ul id="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="genres.html" style="color: white;">Genres</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header hidden">
+        <h1>Explore by Category</h1>
+        <p>Click a card below to reveal curated books in that genre.</p>
+    </section>
+
+    <div class="genres-section">
+        <div class="genres-container">
+            
+            <!-- 1. Technology -->
+            <div class="genre-card hidden" onclick="toggleBooks(this)">
+                <i class="fas fa-microchip genre-icon"></i>
+                <h2>Technology</h2>
+                <p>Coding, AI, and innovations shaping our world.</p>
+                <div class="genre-toggle-btn">View Books</div>
+                
+                <!-- Detailed Hidden List -->
+                <div class="book-list">
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>The Pragmatic Programmer</h4>
+                        </div>
+                        <span class="author">By Andrew Hunt</span>
+                        <p class="book-desc">One of the most significant books in software development. It cuts through the increasing specialization to examine the core process of writing good code.</p>
+                        <a href="books/The Pragmatic Programmer.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>Life 3.0</h4>
+                        </div>
+                        <span class="author">By Max Tegmark</span>
+                        <p class="book-desc">How will Artificial Intelligence affect crime, war, justice, jobs, society, and our very sense of being human? This book explores the future of AI.</p>
+                        <a href="books/Life 3.0.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Science -->
+            <div class="genre-card hidden" onclick="toggleBooks(this)">
+                <i class="fas fa-flask genre-icon"></i>
+                <h2>Science</h2>
+                <p>Physics, Biology, and the wonders of nature.</p>
+                <div class="genre-toggle-btn">View Books</div>
+
+                <div class="book-list">
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>A Brief History of Time</h4>
+                        </div>
+                        <span class="author">By Stephen Hawking</span>
+                        <p class="book-desc">A landmark volume in science writing by one of the great minds of our time, exploring the universe, black holes, and the nature of time itself.</p>
+                        <a href="books/A Brief History of Time.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>Cosmos</h4>
+                        </div>
+                        <span class="author">By Carl Sagan</span>
+                        <p class="book-desc">The story of fifteen billion years of cosmic evolution transforming matter and life into consciousness, of how science and civilization grew together.</p>
+                        <a href="books/Cosmos.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Fiction -->
+            <div class="genre-card hidden" onclick="toggleBooks(this)">
+                <i class="fas fa-dragon genre-icon"></i>
+                <h2>Fiction</h2>
+                <p>Bestselling novels, fantasies, and journeys.</p>
+                <div class="genre-toggle-btn">View Books</div>
+
+                <div class="book-list">
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>The Great Gatsby</h4>
+                        </div>
+                        <span class="author">By F. Scott Fitzgerald</span>
+                        <p class="book-desc">The exemplary novel of the Jazz Age. It tells the story of the fabulously wealthy Jay Gatsby and his obsessive love for the beautiful Daisy Buchanan.</p>
+                        <a href="books/Gatsby.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>1984</h4>
+                        </div>
+                        <span class="author">By George Orwell</span>
+                        <p class="book-desc">Among the seminal texts of the 20th century, 1984 is a rare work that grows more haunting as its futuristic purgatory becomes more real.</p>
+                        <a href="books/1984.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. History -->
+            <div class="genre-card hidden" onclick="toggleBooks(this)">
+                <i class="fas fa-landmark genre-icon"></i>
+                <h2>History</h2>
+                <p>Ancient civilizations and lessons of the past.</p>
+                <div class="genre-toggle-btn">View Books</div>
+
+                <div class="book-list">
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>Sapiens</h4>
+                        </div>
+                        <span class="author">By Yuval Noah Harari</span>
+                        <p class="book-desc">From the Stone Age to the Silicon Age, Sapiens takes us on a bold journey through our entire human history, exploring how biology and history define us.</p>
+                        <a href="books/Sapiens.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>Guns, Germs, and Steel</h4>
+                        </div>
+                        <span class="author">By Jared Diamond</span>
+                        <p class="book-desc">A trans-disciplinary non-fiction book that attempts to explain why Eurasian and North African civilizations have survived and conquered others.</p>
+                        <a href="books/guns.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Self-Help -->
+            <div class="genre-card hidden" onclick="toggleBooks(this)">
+                <i class="fas fa-brain genre-icon"></i>
+                <h2>Self-Help</h2>
+                <p>Personal growth, productivity, and education.</p>
+                <div class="genre-toggle-btn">View Books</div>
+
+                <div class="book-list">
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>Atomic Habits</h4>
+                        </div>
+                        <span class="author">By James Clear</span>
+                        <p class="book-desc">No matter your goals, Atomic Habits offers a proven framework for improving--every day. It reveals practical strategies to form good habits.</p>
+                        <a href="books/Atomic.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-header">
+                            <h4>Deep Work</h4>
+                        </div>
+                        <span class="author">By Cal Newport</span>
+                        <p class="book-desc">Rules for focused success in a distracted world. Learn how to master hard things quickly and produce at an elite level in your career.</p>
+                        <a href="books/deepwork.pdf" target="_blank" class="read-btn" onclick="event.stopPropagation()">Read Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Digital Library Project. All Rights Reserved.</p>
+        <p class="footer-credit">Website is crafted by Group 6</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        // Target all elements with the 'hidden' class
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // 2. Mobile Menu Toggle Logic
+        function toggleMenu() {
+            const navList = document.getElementById('nav-list');
+            navList.classList.toggle('active');
+        }
+
+        // 3. Genre Card Toggle Logic
+        function toggleBooks(clickedCard) {
+            // Close all other cards first
+            const allCards = document.querySelectorAll('.genre-card');
+            allCards.forEach(card => {
+                if (card !== clickedCard) {
+                    card.classList.remove('active');
+                }
+            });
+
+            // Toggle the clicked card
+            clickedCard.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
